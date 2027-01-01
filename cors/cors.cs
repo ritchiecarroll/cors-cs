@@ -180,16 +180,16 @@ public static ж<Cors> AllowAll() {
 internal static http.Handler Handler⁔(/*this*/ ж<Cors> Ꮡc, http.Handler h) {
     return new http_HandlerFuncᴠHandler(new http.HandlerFunc([GoFunc("(*Cors).Handler.func1")] (http.ResponseWriter w, ж<http.Request> r) => {
         if (r.Method == http.MethodOptions && r.Header.Get("Access-Control-Request-Method") != ""u8) {
-            Ꮡc.Value.logf("Handler: Preflight request");
-            Ꮡc.Value.handlePreflight(w, r);
+            Ꮡc.logf("Handler: Preflight request");
+            Ꮡc.handlePreflight(w, r);
             if (Ꮡc.Value.optionPassthrough) {
                 h.ServeHTTP(w, r);
             } else {
                 w.WriteHeader(Ꮡc.Value.optionsSuccessStatus);
             }
         } else {
-            Ꮡc.Value.logf("Handler: Actual request");
-            Ꮡc.Value.handleActualRequest(w, r);
+            Ꮡc.logf("Handler: Actual request");
+            Ꮡc.handleActualRequest(w, r);
             h.ServeHTTP(w, r);
         }
     }));
